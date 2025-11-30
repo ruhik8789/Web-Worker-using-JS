@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Prime Generator — Main Thread vs Web Worker</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <div class="container">
+            <h1>Prime Generator — Main Thread vs Web Worker</h1>
+
+            <div class="controls">
+                <label>
+                    Max number:
+                    <input id="maxInput" type="number" value="2000000" min="1000" step="1000" />
+                </label>
+
+                <div class="buttons">
+                    <button id="runMain">Run on Main Thread</button>
+                    <button id="runWorker">Run in Web Worker</button>
+                    <button id="cancelBtn" disabled>Cancel</button>
+                </div>
+            </div>
+
+            <div class="status">
+                <div id="spinner" class="spinner hidden"></div>
+                <div id="message">Idle</div>
+                <div id="time"></div>
+                <div id="count"></div>
+                <div id="progress" class="progress">
+                    <div id="progressBar" class="progress-bar" style="width:0%"></div>
+                </div>
+            </div>
+
+            <div class="live-test">
+                <h3>Live typing test (type here while computation runs):</h3>
+                <input id="liveInput" placeholder="Type quickly to test UI responsiveness..." />
+                <p class="hint">If UI freezes, typing will stutter or characters will not appear immediately.</p>
+            </div>
+
+            <div class="results">
+                <h3>Sample primes (first 20)</h3>
+                <pre id="primesOut"></pre>
+            </div>
+
+            <hr />
+            <div class="measure">
+                <h3>Input → frame delay monitor (console)</h3>
+                <p class="hint">Open DevTools Console. It will log "input->frame delay". High values mean the main
+                    thread was busy.</p>
+                <button id="startMonitor">Start Monitor</button>
+                <button id="stopMonitor" disabled>Stop Monitor</button>
+            </div>
+
+            <footer>
+                <small>Tip: Use DevTools Performance panel and record while you click <strong>Run on Main
+                        Thread</strong> vs <strong>Run in Web Worker</strong>.</small>
+            </footer>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+
+</html>
